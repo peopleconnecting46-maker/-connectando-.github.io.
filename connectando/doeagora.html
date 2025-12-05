@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doe Agora | Connecting People</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+ /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background-color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      width: 40px;
+      transition: transform 0.3s ease;
+    }
+
+    .logo img:hover {
+      transform: scale(1.1);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #00bcd4;
+    }
+
+    .doe-btn {
+      background-color: #ff7b42;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      color: #fff;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .doe-btn:hover {
+      background-color: #ff5900;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #03c6fc, #f79454);
+      color: #fff;
+      text-align: center;
+      padding: 90px 20px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .hero h1 { font-size: 2.5rem; margin-bottom: 10px; }
+
+    .conteudo {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .form-card {
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 40px;
+      animation: fadeUp 0.8s ease;
+    }
+
+    h2 { color: #00bcd4; margin-bottom: 20px; }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+    }
+
+    input, select {
+      width: 100%;
+      max-width: 500px;
+      padding: 10px 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .valor-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 10px 0 20px 0;
+    }
+
+    .valor-btn {
+      background-color: #00bcd4;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .valor-btn:hover { background-color: #009bb3; }
+
+    button.enviar {
+      background-color: #ff7b42;
+      color: #fff;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button.enviar:hover { background-color: #ff5900; }
+
+    #qrContainer {
+      margin-top: 25px;
+      display: none;
+      animation: fadeIn 0.8s ease-in;
+    }
+
+    #qrContainer img {
+      width: 200px;
+      height: 200px;
+      margin-top: 10px;
+    }
+
+    footer {
+      background-color: #fff;
+      text-align: center;
+      padding: 30px;
+      margin-top: 60px;
+      border-top: 1px solid #eee;
+      color: #666;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo" onclick="window.location.href='index.html'">
+      <img src="logo_tcc-removebg-preview.png" alt="Logo Connecting People">
+    </div>
+    <nav>
+      <a href="quemsomos.html">Quem Somos</a>
+      <a href="volunariar.html">Voluntariar</a>
+      <a href="voluntariado.html">Sobre o voluntariado</a>
+      <a href="perguntasfrequentes.html">Perguntas Frequentes</a>
+      <a href="login.html">Login</a>
+    </nav>
+    <button class="doe-btn" onclick="window.location.href='doeagora.html'">Doe Agora</button>
+  </header>
+
+  <section class="hero">
+    <h1>Doe Agora</h1>
+    <p>Ajude-nos a conectar pessoas e transformar vidas com sua contribuição.  
+    Somente usuários logados podem realizar doações.</p>
+  </section>
+
+  <section class="conteudo">
+    <div class="form-card">
+      <h2>Formulário de Doação</h2>
+
+      <form id="formDoacao">
+        <label for="valor">Escolha o valor da doação</label>
+        <div class="valor-btns">
+          <button type="button" class="valor-btn" onclick="selecionarValor(20)">R$20</button>
+          <button type="button" class="valor-btn" onclick="selecionarValor(50)">R$50</button>
+          <button type="button" class="valor-btn" onclick="selecionarValor(100)">R$100</button>
+          <button type="button" class="valor-btn" onclick="selecionarValor(200)">R$200</button>
+        </div>
+
+        <input type="text" id="valor" placeholder="Ou digite outro valor (ex: 150)" required>
+
+        <label for="pagamento">Forma de pagamento</label>
+        <select id="pagamento" required onchange="mostrarPix()">
+          <option value="">Selecione</option>
+          <option value="pix">PIX</option>
+          <option value="cartao">Cartão de Crédito</option>
+          <option value="boleto">Boleto</option>
+        </select>
+
+        <div id="qrContainer">
+          <p><b>Escaneie o QR Code abaixo para realizar sua doação via PIX 💙</b></p>
+          <img id="qrCode" alt="QR Code PIX">
+          <p id="chavePix"></p>
+        </div>
+
+        <button type="submit" class="enviar">Confirmar Doação</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Connecting People — Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    // Simulação de login obrigatório
+    const usuarioLogado = localStorage.getItem("usuarioLogado");
+
+    if (!usuarioLogado) {
+      alert("⚠️ Você precisa estar logado para realizar uma doação!");
+      window.location.href = "login.html";
+    }
+
+    // Chave PIX fixa da ONG (exemplo)
+    const chavePIX = "pix@connectingpeople.org";
+
+    function selecionarValor(valor) {
+      document.getElementById("valor").value = valor;
+    }
+
+    function mostrarPix() {
+      const metodo = document.getElementById("pagamento").value;
+      const valor = document.getElementById("valor").value;
+      const qrContainer = document.getElementById("qrContainer");
+      const qrCode = document.getElementById("qrCode");
+      const chavePixTexto = document.getElementById("chavePix");
+
+      if (metodo === "pix" && valor) {
+        const textoPIX = `Chave PIX: ${chavePIX}\nValor: R$${valor}`;
+        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(textoPIX)}`;
+        qrCode.src = qrUrl;
+        chavePixTexto.textContent = `Chave PIX: ${chavePIX}`;
+        qrContainer.style.display = "block";
+      } else {
+        qrContainer.style.display = "none";
+      }
+    }
+
+    document.getElementById("formDoacao").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const valor = document.getElementById("valor").value;
+      const pagamento = document.getElementById("pagamento").value;
+
+      if (!valor || !pagamento) {
+        alert("⚠️ Preencha todos os campos antes de continuar.");
+        return;
+      }
+
+      alert(`💙 Obrigado por sua doação de R$${valor}! Sua contribuição faz toda a diferença.`);
+      this.reset();
+      document.getElementById("qrContainer").style.display = "none";
+    });
+  </script>
+
+</body>
+</html>

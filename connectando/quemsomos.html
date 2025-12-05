@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quem Somos - Connecting People</title>
+  <style>
+    /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+      color: #333;
+      line-height: 1.6;
+    }
+
+       /* NAVBAR */
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background-color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      width: 40px;
+      transition: transform 0.3s ease;
+    }
+
+    .logo img:hover {
+      transform: scale(1.1);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #00bcd4;
+    }
+
+    .doe-btn {
+      background-color: #ff7b42;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      color: #fff;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .doe-btn:hover {
+      background-color: #ff5900;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(to right, #17c4f1, #fe934a);
+      color: #fff;
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 1.1rem;
+    }
+
+    /* CONTEÚDO */
+    .content {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+    }
+
+    .section {
+      margin-bottom: 4rem;
+      background: #f9f9f9;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+      transition: 0.3s;
+    }
+
+    .section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+    .section h2 {
+      color: #17c4f1;
+      margin-bottom: 1rem;
+      border-left: 5px solid #fe934a;
+      padding-left: 10px;
+    }
+
+    .section p, .section li {
+      color: #555;
+      margin-bottom: 1rem;
+    }
+
+    ul {
+      list-style: disc;
+      padding-left: 2rem;
+    }
+
+    a {
+      color: #fe934a;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* RODAPÉ */
+    footer {
+      background-color: #17c4f1;
+      color: #fff;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 4rem;
+    }
+
+    footer p {
+      margin: 0.3rem 0;
+    }
+
+    footer a {
+      color: #fff;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      color: #fe934a;
+    }
+  </style>
+</head>
+<body>
+   <header>
+    <div class="logo" onclick="window.location.href='index.html'">
+      <img src="logo_tcc-removebg-preview.png" alt="Logo Connecting People">
+    </div>
+    <nav>
+      <a href="quemsomos.html">Quem Somos</a>
+      <a href="volunariar.html">Voluntariar</a>
+      <a href="voluntariado.html">Sobre o voluntariado</a>
+      <a href="perguntasfrequentes.html">Perguntas Frequentes</a>
+      <a href="login.html">Login</a>
+    </nav>
+    <button class="doe-btn" onclick="window.location.href='doeagora.html'">Doe Agora</button>
+  </header>
+
+  <section class="hero">
+    <h1>Quem Somos</h1>
+    <p>Conectamos voluntários a pessoas e instituições que necessitam de apoio, fortalecendo o impacto social por meio da colaboração comunitária.</p>
+  </section>
+
+  <section class="content">
+    <div class="section">
+      <h2>Introdução</h2>
+      <p>A <strong>Connecting People</strong> é uma organização não governamental (ONG) que tem como propósito conectar voluntários a pessoas e instituições que necessitam de apoio, fortalecendo o impacto social por meio da colaboração comunitária. Seu objetivo principal é atuar em áreas sociais que demandam mais atenção do poder público, promovendo inclusão, assistência e desenvolvimento.</p>
+      <ul>
+        <li><a href="#">Educação</a></li>
+        <li><a href="#">Saúde e Bem-estar</a></li>
+        <li><a href="#">Direitos Humanos</a></li>
+        <li><a href="#">Meio Ambiente</a></li>
+        <li><a href="#">Geral</a></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Conceito de Voluntariado e Impacto Social</h2>
+      <p>O voluntariado é a dedicação de tempo e habilidades para causas sociais sem remuneração, promovendo solidariedade, inclusão e qualidade de vida. Regulamentado pela Lei nº 9.608/1998, é essencial para o fortalecimento da cidadania e redução das desigualdades.</p>
+    </div>
+
+    <div class="section">
+      <h2>Benefícios do Voluntariado</h2>
+      <ul>
+        <li>Apoio a grupos vulneráveis</li>
+        <li>Fortalecimento da cidadania</li>
+        <li>Redução das desigualdades</li>
+        <li>Estímulo à economia solidária</li>
+        <li>Criação de redes de apoio</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Connecting People. Todos os direitos reservados.</p>
+    <p>Desenvolvido por Connecting People Tech Team</p>
+  </footer>
+</body>
+</html>

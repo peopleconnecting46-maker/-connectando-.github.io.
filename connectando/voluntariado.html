@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voluntariado | Connecting People</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background-color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      width: 40px;
+      transition: transform 0.3s ease;
+    }
+
+    .logo img:hover {
+      transform: scale(1.1);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #00bcd4;
+    }
+
+    .doe-btn {
+      background-color: #ff7b42;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      color: #fff;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .doe-btn:hover {
+      background-color: #ff5900;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(120deg, #03c6fc, #f79454);
+      color: #fff;
+      text-align: center;
+      padding: 90px 20px;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* CONTEÚDO */
+    .conteudo {
+      max-width: 1000px;
+      margin: 50px auto;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .vol-card {
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 30px;
+      margin: 20px 0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeUp 0.8s ease;
+    }
+
+    .vol-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      color: #00bcd4;
+      margin-bottom: 10px;
+    }
+
+    /* RODAPÉ */
+    footer {
+      background-color: #fff;
+      text-align: center;
+      padding: 30px;
+      margin-top: 60px;
+      border-top: 1px solid #eee;
+      color: #666;
+    }
+
+    /* ANIMAÇÕES */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo" onclick="window.location.href='index.html'">
+      <img src="logo_tcc-removebg-preview.png" alt="Logo Connecting People">
+    </div>
+    <nav>
+      <a href="quemsomos.html">Quem Somos</a>
+      <a href="volunariar.html">Voluntariar</a>
+      <a href="voluntariado.html">Sobre o voluntariado</a>
+      <a href="perguntasfrequentes.html">Perguntas Frequentes</a>
+      <a href="login.html">Login</a>
+    </nav>
+    <button class="doe-btn" onclick="window.location.href='doeagora.html'">Doe Agora</button>
+  </header>
+
+  <section class="hero">
+    <h1>Voluntariado</h1>
+    <p>Descubra como o poder da colaboração pode transformar vidas e comunidades.</p>
+  </section>
+
+  <section class="conteudo">
+    <div class="vol-card">
+      <h2>O que é ser voluntário?</h2>
+      <p>Ser voluntário é dedicar tempo, energia e habilidades em prol de causas que geram impacto social. Na Connecting People, acreditamos que cada ação conta — e que juntos podemos transformar realidades.</p>
+    </div>
+
+    <div class="vol-card">
+      <h2>Áreas de Atuação</h2>
+      <p>Você pode atuar em diferentes áreas, de acordo com seu interesse e disponibilidade:</p>
+      <ul style="text-align:left; display:inline-block; margin-top:10px;">
+        <li> Educação e Cultura</li>
+        <li> Meio Ambiente</li>
+        <li> Saúde e Bem-estar</li>
+        <li> Cidadania e Direitos Humanos</li>
+      </ul>
+    </div>
+
+    <div class="vol-card">
+      <h2>Depoimentos</h2>
+      <p> “Ser voluntária na Connecting People me fez enxergar o quanto pequenas ações podem mudar o mundo.” — <b>Larissa Souza</b></p>
+      <p> “Participei de um mutirão ambiental e saí renovado! O voluntariado é uma troca incrível.” — <b>Bruno Mendes</b></p>
+    </div>
+
+    <div class="vol-card">
+      <h2>Como Participar</h2>
+      <p>Basta acessar nossa página de <a href="trabalheconosco.html" style="color:#ff5900; text-decoration:none;">Trabalhe Conosco</a> e escolher uma oportunidade de voluntariado que combine com você!</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Connecting People — Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>

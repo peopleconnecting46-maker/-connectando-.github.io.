@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Voluntariar | Connecting People</title>
+  <style>
+    :root{
+      --azul:#17c4f1;
+      --laranja:#fe934a;
+      --bg:#ffffff;
+      --muted:#f6f7f9;
+      --txt:#333;
+      --card-shadow: 0 6px 18px rgba(23,196,241,0.06);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif}
+    body{background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased;}
+ /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background-color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      width: 40px;
+      transition: transform 0.3s ease;
+    }
+
+    .logo img:hover {
+      transform: scale(1.1);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #00bcd4;
+    }
+
+    .doe-btn {
+      background-color: #ff7b42;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      color: #fff;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .doe-btn:hover {
+      background-color: #ff5900;
+    }
+ /* HERO */
+    .hero{max-width:1200px;margin:28px auto 24px;padding:28px 20px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .hero-left{flex:1}
+    .hero h1{font-size:1.75rem;color:var(--azul);margin-bottom:8px}
+    .hero p{color:#555;margin-bottom:12px}
+    /* FEED */
+    .feed-wrap{max-width:1200px;margin:0 auto;padding:0 20px 60px}
+    .feed-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:#fff;border-radius:12px;padding:0;overflow:hidden;border:1px solid #eef2f6;box-shadow:var(--card-shadow);transition:transform .25s,box-shadow .25s}
+    .card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(23,196,241,0.12)}
+    .card-thumb{height:160px;background:linear-gradient(90deg,#e9f9ff,#fff6ef);display:flex;align-items:center;justify-content:center;color:#94a6b6;font-weight:700}
+    .card-body{padding:16px}
+    .card h3{color:var(--azul);font-size:1.05rem;margin-bottom:8px}
+    .card p{color:#555;font-size:0.95rem;margin-bottom:12px;min-height:48px}
+    .meta-row{display:flex;gap:10px;align-items:center;font-size:0.9rem;color:#777;margin-bottom:14px}
+    .chip{background:var(--muted);padding:6px 10px;border-radius:999px;font-weight:600;color:#444}
+    .card-actions{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .btn-secondary{background:#fff;border:1px solid #e6eef3;color:var(--azul);padding:8px 12px;border-radius:8px;cursor:pointer}
+    .btn-primary{background:var(--azul);color:#fff;padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+    /* PAGINAÇÃO SIMPLES */
+    .feed-footer{display:flex;justify-content:center;margin-top:20px;gap:10px}
+    .page-btn{background:#fff;border:1px solid #e6eef3;padding:8px 12px;border-radius:8px;cursor:pointer}
+    /* RESPONSIVO */
+    @media (max-width:1000px){.feed-grid{grid-template-columns:repeat(2,1fr)}.hero{padding:18px}}
+    @media (max-width:640px){
+      nav ul{display:none}
+      .hero{flex-direction:column;align-items:flex-start;gap:12px}
+      .feed-grid{grid-template-columns:1fr}
+      .logo img{width:110px}
+      .search-box{min-width:140px}
+    }
+    .card-thumb img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+    /* DESTACAR RESULTADO (para integração com busca) */
+    .search-highlight{background:linear-gradient(90deg,#17c4f122,#fe934a11);outline:2px solid rgba(23,196,241,0.09);border-radius:6px;padding:2px 6px}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo" onclick="window.location.href='index.html'">
+      <img src="logo_tcc-removebg-preview.png" alt="Logo Connecting People">
+    </div>
+    <nav>
+      <a href="quemsomos.html">Quem Somos</a>
+      <a href="volunariar.html">Voluntariar</a>
+      <a href="voluntariado.html">Sobre o voluntariado</a>
+      <a href="perguntasfrequentes.html">Perguntas Frequentes</a>
+      <a href="login.html">Login</a>
+    </nav>
+    <button class="doe-btn" onclick="window.location.href='doeagora.html'">Doe Agora</button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" aria-hidden="false">
+    <div class="hero-left">
+      <h1>Trabalhe Conosco</h1>
+      <p>Encontre oportunidades de colaboração, trabalho voluntário e posições na equipe da Connecting People. Clique em "Saiba mais" para ver os detalhes completos de cada vaga.</p>
+    </div>
+    <div class="hero-right" aria-hidden="true">
+      <!-- espaço para imagem/ilustração pequena se quiser -->
+    </div>
+  </section>
+
+  <!-- FEED -->
+  <main class="feed-wrap" id="feed">
+    <div class="feed-grid">
+
+      <!-- CARD 1 -->
+      <article class="card" data-title="Voluntários Online" data-desc="Apoio remoto a projetos educativos e acompanhamento de estudantes.">
+       <div class="card-thumb">
+  <img src="https://img.freepik.com/fotos-gratis/voluntarios-de-medio-porte-com-doacoes_23-2149182022.jpg" alt="descrição da imagem">
+</div>
+        <div class="card-body">
+          <h3>Voluntários Online</h3>
+          <p>Apoio remoto a projetos educativos: tutoria, acompanhamento escolar e oficinas virtuais.</p>
+          <div class="meta-row">
+            <div class="chip">Remoto</div>
+            <div style="font-size:0.9rem;color:#888">Nível: Iniciante</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-secondary" href="detalhe-vaga.html">Saiba mais</a>
+            <button class="btn-primary" onclick="alert('Candidatura temporária não implementada')">Candidatar</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2 -->
+      <article class="card" data-title="Ajudar o Planeta" data-desc="Ações de limpeza e campanhas de educação ambiental.">
+          <div class="card-thumb">
+  <img src="https://img.freepik.com/fotos-gratis/mae-e-filha-preparando-se-para-plantar-uma-arvore-na-floresta_482257-91250.jpg?semt=ais_hybrid&w=740&q=80" alt="descrição da imagem">
+</div>
+        <div class="card-body">
+          <h3>Ajudar o Planeta</h3>
+          <p>Participe de mutirões de limpeza, plantios e campanhas de educação ambiental na sua cidade.</p>
+          <div class="meta-row">
+            <div class="chip">Presencial</div>
+            <div style="font-size:0.9rem;color:#888">Local: Várias cidades</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-secondary" href="coisa1.html">Saiba mais</a>
+            <button class="btn-primary" onclick="alert('Candidatura temporária não implementada')">Candidatar</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 3 -->
+      <article class="card" data-title="Comunicação & Marketing" data-desc="Apoio em redes sociais, produção de conteúdo e design.">
+    <div class="card-thumb">
+  <img src="https://img.freepik.com/fotos-gratis/voluntarios-trabalhando-para-o-dia-mundial-da-alimentacao_23-2148638002.jpg?semt=ais_hybrid&w=740&q=80" alt="descrição da imagem">
+</div>
+        <div class="card-body">
+          <h3>Comunicação & Marketing</h3>
+          <p>Voluntários com habilidades em conteúdo, redes sociais e design para fortalecer campanhas e alcance.</p>
+          <div class="meta-row">
+            <div class="chip">Híbrido</div>
+            <div style="font-size:0.9rem;color:#888">Nível: Intermediário</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-secondary" href="coisa2.html">Saiba mais</a>
+            <button class="btn-primary" onclick="alert('Candidatura temporária não implementada')">Candidatar</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 4 -->
+      <article class="card" data-title="Capacitação de Voluntários" data-desc="Ações de formação e treinamento para novos voluntários.">
+  <div class="card-thumb">
+  <img src="https://img.freepik.com/fotos-premium/voluntarios-abracados_53876-155562.jpg?semt=ais_hybrid&w=740&q=80" alt="descrição da imagem">
+</div>
+        <div class="card-body">
+          <h3>Capacitação de Voluntários</h3>
+          <p>Ajude a criar e ministrar cursos curtos para preparar novos voluntários para atuação em campo.</p>
+          <div class="meta-row">
+            <div class="chip">Presencial</div>
+            <div style="font-size:0.9rem;color:#888">Carga: Flexível</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-secondary" href="coisa3.html">Saiba mais</a>
+            <button class="btn-primary" onclick="alert('Candidatura temporária não implementada')">Candidatar</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 5 -->
+      <article class="card" data-title="Arrecadação e Eventos" data-desc="Apoio logístico em campanhas de arrecadação e eventos comunitários.">
+          <div class="card-thumb">
+  <img src="https://img.freepik.com/fotos-premium/retrato-do-grupo-de-voluntarios-segurando-a-caixa_107420-36898.jpg?semt=ais_hybrid&w=740&q=80" alt="descrição da imagem">
+</div>
+        <div class="card-body">
+          <h3>Arrecadação e Eventos</h3>
+          <p>Organize pontos de arrecadação, apoie logística e mobilize comunidades em campanhas pontuais.</p>
+          <div class="meta-row">
+            <div class="chip">Presencial</div>
+            <div style="font-size:0.9rem;color:#888">Local: Várias cidades</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-secondary" href="coisa5.html">Saiba mais</a>
+            <button class="btn-primary" onclick="alert('Candidatura temporária não implementada')">Candidatar</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 6 -->
+      <article class="card" data-title="Suporte Administrativo" data-desc="Apoio remoto com tarefas administrativas e gestão de dados.">
+          <div class="card-thumb">
+  <img src="https://img.freepik.com/fotos-premium/conceito-de-suporte-voluntarios-felizes-de-maos-dadas-em-circulo-e-sorrindo-em-equipe-exercitam-trabalho-em-equipe-e-ajudam-a-copiar-o-espaco_1212-7587.jpg" alt="descrição da imagem">
+</div>
+        <div class="card-body">
+          <h3>Suporte Administrativo</h3>
+          <p>Ajude com organização, inserção de dados, contato com parceiros e suporte administrativo remoto.</p>
+          <div class="meta-row">
+            <div class="chip">Remoto</div>
+            <div style="font-size:0.9rem;color:#888">Nível: Iniciante</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-secondary" href="coisa4.html">Saiba mais</a>
+            <button class="btn-primary" onclick="alert('Candidatura temporária não implementada')">Candidatar</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="feed-footer">
+      <button class="page-btn">← Anterior</button>
+      <button class="page-btn">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">Próxima →</button>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div style="max-width:1200px;margin:auto;padding:18px 20px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div style="font-weight:700">Connecting People</div>
+      <div style="font-size:0.95rem">© 2025 Connecting People. Todos os direitos reservados.</div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT DE BUSCA (usa o mesmo comportamento que te enviei antes) -->
+  <script>
+    (function(){
+      const input = document.getElementById('site-search');
+      const btn = document.getElementById('btn-search');
+      const feed = document.getElementById('feed');
+
+      function clearHighlights(){
+        document.querySelectorAll('.search-highlight').forEach(el=>el.classList.remove('search-highlight'));
+      }
+
+      function showMessage(text){
+        // simples fallback: use alert leve (pode customizar)
+        // aqui preferimos não usar alert intrusivo; escreve no console e adiciona pequeno destaque
+        console.log(text);
+      }
+
+      function performSearch(){
+        const term = input.value.trim().toLowerCase();
+        clearHighlights();
+        if(!term){ showMessage('Digite algo para pesquisar'); return; }
+
+        const cards = Array.from(document.querySelectorAll('.card'));
+        const matches = [];
+        cards.forEach(card=>{
+          const title = (card.dataset.title||'').toLowerCase();
+          const desc = (card.dataset.desc||'').toLowerCase();
+          if(title.includes(term) || desc.includes(term)){
+            card.classList.add('search-highlight');
+            matches.push(card);
+          }
+        });
+
+        if(matches.length){
+          matches[0].scrollIntoView({behavior:'smooth',block:'center'});
+          showMessage(`${matches.length} resultado(s)`);
+        } else {
+          showMessage('Nenhum resultado encontrado.');
+        }
+      }
+
+      if(btn && input){
+        btn.addEventListener('click', performSearch);
+        input.addEventListener('keydown', function(e){
+          if(e.key==='Enter'){ e.preventDefault(); performSearch(); }
+          if(e.key==='Escape'){ input.value=''; clearHighlights(); }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
